@@ -136,7 +136,7 @@ def render_sweater(events, username):
     for e in sorted(events, key=lambda e: (e["date"], e["id"])):
         by_day[e["date"]].append(e)
     days = sorted(by_day)
-    W, H, cx = 1000, 1080, 500
+    W, H, cx = 1000, 1220, 500
     top, hem_y = 210, 900
     row_h = (hem_y - top) / max(len(days), 1)
     night = sum(1 for e in events if e.get("local_hour") is not None and e["local_hour"] < 6)
@@ -164,11 +164,11 @@ def render_sweater(events, username):
       '<pattern id="knit" width="16" height="12" patternUnits="userSpaceOnUse">'
       '<path d="M1 1 L8 10 L15 1" fill="none" stroke="#000" stroke-opacity="0.13" stroke-width="2.4"/></pattern>'
       '<radialGradient id="bg" cx="50%" cy="38%" r="75%">'
-      '<stop offset="0%" stop-color="#FFF6E8"/><stop offset="100%" stop-color="#EAD9BE"/></radialGradient>'
+      '<stop offset="0%" stop-color="#1B2A4A"/><stop offset="100%" stop-color="#131E36"/></radialGradient>'
       '</defs>',
       f'<rect width="{W}" height="{H}" fill="url(#bg)"/>',
-      f'<ellipse cx="{cx}" cy="{hem_y+40}" rx="360" ry="24" fill="#8A6D3B" opacity="0.22"/>',
-      f'<text x="{cx}" y="80" font-size="44" text-anchor="middle" fill="#5B2A2A" font-family="Georgia,serif" font-style="italic">'
+      f'<ellipse cx="{cx}" cy="{hem_y+40}" rx="360" ry="24" fill="#000" opacity="0.3"/>',
+      f'<text x="{cx}" y="80" font-size="44" text-anchor="middle" fill="#F5EBD7" font-family="Georgia,serif" font-style="italic">'
       f'Nana knitted {html.escape(username)}\'s year</text>',
       f'<text x="{cx}" y="120" font-size="19" text-anchor="middle" fill="#8A6D3B" font-family="Georgia,serif">'
       f'one row per active day · Jan at the hem, Dec at the collar</text>',
@@ -191,13 +191,20 @@ def render_sweater(events, username):
     # ribbed hem, cuffs, collar inside the garment
     parts.append(f'<rect x="336" y="{hem_y-46}" width="328" height="46" fill="#8C2F39"/>')
     parts.append("".join(f'<line x1="{352+i*18}" y1="{hem_y-42}" x2="{352+i*18}" y2="{hem_y-4}" stroke="#000" stroke-opacity="0.22" stroke-width="4"/>' for i in range(17)))
-    parts.append(f'<polygon points="884,{top+418} 792,{top+482} 762,{top+438} 854,{top+374}" fill="#E8DCC3"/>')
-    parts.append(f'<polygon points="116,{top+418+left_drop} 208,{top+482+left_drop} 238,{top+438+left_drop} 146,{top+374+left_drop}" fill="#E8DCC3"/>')
-    parts.append(f'<path d="M 408 {top} Q {cx} {top+52} 592 {top} L 592 {top+30} Q {cx} {top+80} 408 {top+30} Z" fill="#274156"/>')
+    parts.append(f'<polygon points="884,{top+418} 792,{top+482} 762,{top+438} 854,{top+374}" fill="#F2A7C3"/>')
+    parts.append(f'<polygon points="116,{top+418+left_drop} 208,{top+482+left_drop} 238,{top+438+left_drop} 146,{top+374+left_drop}" fill="#F2A7C3"/>')
+    parts.append(f'<path d="M 408 {top} Q {cx} {top+52} 592 {top} L 592 {top+30} Q {cx} {top+80} 408 {top+30} Z" fill="#F2A7C3"/>')
     parts.append('</g>')
-    parts.append(f'<path d="{outline}" fill="none" stroke="#3A2A1A" stroke-width="4" stroke-linejoin="round"/>')
+    parts.append(f'<path d="{outline}" fill="none" stroke="#F5EBD7" stroke-width="5" stroke-linejoin="round"/>')
     zig = " ".join(f"{424+i*19},{top+22 if i%2 else top+40}" for i in range(9))
     parts.append(f'<polyline points="{zig}" fill="none" stroke="#FFF6E8" stroke-width="4"/>')
+    # big owl on the chest (the design's focal point)
+    oy = top + 250
+    parts.append(f'<path d="M {cx-58} {oy-70} L {cx-34} {oy-38} Q {cx} {oy-56} {cx+34} {oy-38} L {cx+58} {oy-70} '
+                 f'Q {cx+66} {oy+40} {cx} {oy+86} Q {cx-66} {oy+40} {cx-58} {oy-70} Z" fill="#6B4226" stroke="#F5EBD7" stroke-width="4"/>')
+    parts.append(f'<circle cx="{cx-26}" cy="{oy-6}" r="17" fill="#FFD23F"/><circle cx="{cx+26}" cy="{oy-6}" r="17" fill="#FFD23F"/>')
+    parts.append(f'<circle cx="{cx-26}" cy="{oy-6}" r="7" fill="#222"/><circle cx="{cx+26}" cy="{oy-6}" r="7" fill="#222"/>')
+    parts.append(f'<polygon points="{cx-9},{oy+16} {cx+9},{oy+16} {cx},{oy+32}" fill="#D95D26"/>')
     for bx, by, bc in [(118, 962, winter[0]), (178, 986, winter[2]), (866, 970, winter[1])]:
         arcs = "".join(f'<path d="M {bx-30} {by-14+i*12} Q {bx} {by-30+i*12} {bx+30} {by-14+i*12}" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/>' for i in range(4))
         parts.append(f'<circle cx="{bx}" cy="{by}" r="34" fill="{bc}"/>{arcs}')
@@ -210,7 +217,13 @@ def render_sweater(events, username):
               f"robot chores not knitted {counts.get('robot_chore',0)}")
     for i, label in enumerate((label1, label2)):
         parts.append(f'<text x="{cx}" y="{H-52+i*28}" font-size="20" text-anchor="middle" '
-                     f'fill="#5B2A2A" font-family="Georgia,serif">{html.escape(label)}</text>')
+                     f'fill="#F5EBD7" font-family="Georgia,serif">{html.escape(label)}</text>')
+        legend = [("owl: commit 00-05", 120), ("snowflake: bug fixed", 560),
+              ("moth hole: abandoned PR", 120), ("patch: PR finally finished", 560),
+              ("button: new repo", 120), ("star: PR merged", 560)]
+    for i, (txt, lx) in enumerate(legend):
+        parts.append(f'<text x="{lx}" y="{H-168+(i//2)*34}" font-size="19" fill="#F5EBD7" '
+                     f'font-family="Georgia,serif">{html.escape(txt)}</text>')
     parts.append("</svg>")
     return "\n".join(parts), counts
 
