@@ -17,7 +17,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("username", nargs="?",
                     default=os.environ.get("NANA_OWNER", "pikyoe"))
-    ap.add_argument("--year", type=int, default=2026)
+    import datetime as _dt
+    ap.add_argument("--year", type=int, default=_dt.datetime.now(_dt.timezone.utc).year)
     ap.add_argument("--tz-offset", type=float, default=7)
     ap.add_argument("--transport", default="auto",
                     choices=["auto", "gateway", "local", "public"])
