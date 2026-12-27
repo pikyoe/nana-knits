@@ -48,3 +48,10 @@ rude to her grandson, not to rate limits.
 Honest signals only: automated snapshot/data commits are robot chores and
 are never knitted as owls, however nocturnal the robot. Local hour is
 UTC+7 (WIB) because the search API normalizes author dates to UTC.
+
+## Daily wake (Sprite automation)
+
+Nana wakes herself: a Sprites automation (`nana-daily-wake`, cron
+`30 0 * * *` UTC) runs `wake.py --transport gateway` daily, knits only
+what's new into the ledger, and sleeps again (`sleep_if_woken`). No
+polling server, no token on the Sprite.
