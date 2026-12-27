@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1080" viewBox="0 0 1000 1080">
-<defs><clipPath id="garment"><path d="M 408 210 Q 500 262 592 210 L 706 254 L 884 628 L 792 692 L 664 448 L 664 900 L 336 900 L 336 448 L 208 708 L 116 644 L 294 254 Z"/></clipPath><pattern id="knit" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M1 1 L8 10 L15 1" fill="none" stroke="#000" stroke-opacity="0.13" stroke-width="2.4"/></pattern><radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0%" stop-color="#FFF6E8"/><stop offset="100%" stop-color="#EAD9BE"/></radialGradient></defs>
-<rect width="1000" height="1080" fill="url(#bg)"/>
-<ellipse cx="500" cy="940" rx="360" ry="24" fill="#8A6D3B" opacity="0.22"/>
-<text x="500" y="80" font-size="44" text-anchor="middle" fill="#5B2A2A" font-family="Georgia,serif" font-style="italic">Nana knitted pikyoe's year</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1220" viewBox="0 0 1000 1220">
+<defs><clipPath id="garment"><path d="M 408 210 Q 500 262 592 210 L 706 254 L 884 628 L 792 692 L 664 448 L 664 900 L 336 900 L 336 448 L 208 708 L 116 644 L 294 254 Z"/></clipPath><pattern id="knit" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M1 1 L8 10 L15 1" fill="none" stroke="#000" stroke-opacity="0.13" stroke-width="2.4"/></pattern><radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0%" stop-color="#1B2A4A"/><stop offset="100%" stop-color="#131E36"/></radialGradient></defs>
+<rect width="1000" height="1220" fill="url(#bg)"/>
+<ellipse cx="500" cy="940" rx="360" ry="24" fill="#000" opacity="0.3"/>
+<text x="500" y="80" font-size="44" text-anchor="middle" fill="#F5EBD7" font-family="Georgia,serif" font-style="italic">Nana knitted pikyoe's year</text>
 <text x="500" y="120" font-size="19" text-anchor="middle" fill="#8A6D3B" font-family="Georgia,serif">one row per active day · Jan at the hem, Dec at the collar</text>
 <g clip-path="url(#garment)">
 <rect x="100" y="890.5" width="800" height="10.5" fill="#C97B84"/>
@@ -341,17 +341,27 @@
 <rect x="100" y="210" width="800" height="690" fill="url(#knit)"/>
 <rect x="336" y="854" width="328" height="46" fill="#8C2F39"/>
 <line x1="352" y1="858" x2="352" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="370" y1="858" x2="370" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="388" y1="858" x2="388" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="406" y1="858" x2="406" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="424" y1="858" x2="424" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="442" y1="858" x2="442" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="460" y1="858" x2="460" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="478" y1="858" x2="478" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="496" y1="858" x2="496" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="514" y1="858" x2="514" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="532" y1="858" x2="532" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="550" y1="858" x2="550" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="568" y1="858" x2="568" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="586" y1="858" x2="586" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="604" y1="858" x2="604" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="622" y1="858" x2="622" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/><line x1="640" y1="858" x2="640" y2="896" stroke="#000" stroke-opacity="0.22" stroke-width="4"/>
-<polygon points="884,628 792,692 762,648 854,584" fill="#E8DCC3"/>
-<polygon points="116,644 208,708 238,664 146,600" fill="#E8DCC3"/>
-<path d="M 408 210 Q 500 262 592 210 L 592 240 Q 500 290 408 240 Z" fill="#274156"/>
+<polygon points="884,628 792,692 762,648 854,584" fill="#F2A7C3"/>
+<polygon points="116,644 208,708 238,664 146,600" fill="#F2A7C3"/>
+<path d="M 408 210 Q 500 262 592 210 L 592 240 Q 500 290 408 240 Z" fill="#F2A7C3"/>
 </g>
-<path d="M 408 210 Q 500 262 592 210 L 706 254 L 884 628 L 792 692 L 664 448 L 664 900 L 336 900 L 336 448 L 208 708 L 116 644 L 294 254 Z" fill="none" stroke="#3A2A1A" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 408 210 Q 500 262 592 210 L 706 254 L 884 628 L 792 692 L 664 448 L 664 900 L 336 900 L 336 448 L 208 708 L 116 644 L 294 254 Z" fill="none" stroke="#F5EBD7" stroke-width="5" stroke-linejoin="round"/>
 <polyline points="424,250 443,232 462,250 481,232 500,250 519,232 538,250 557,232 576,250" fill="none" stroke="#FFF6E8" stroke-width="4"/>
+<path d="M 442 390 L 466 422 Q 500 404 534 422 L 558 390 Q 566 500 500 546 Q 434 500 442 390 Z" fill="#6B4226" stroke="#F5EBD7" stroke-width="4"/>
+<circle cx="474" cy="454" r="17" fill="#FFD23F"/><circle cx="526" cy="454" r="17" fill="#FFD23F"/>
+<circle cx="474" cy="454" r="7" fill="#222"/><circle cx="526" cy="454" r="7" fill="#222"/>
+<polygon points="491,476 509,476 500,492" fill="#D95D26"/>
 <circle cx="118" cy="962" r="34" fill="#8C2F39"/><path d="M 88 948 Q 118 932 148 948" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/><path d="M 88 960 Q 118 944 148 960" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/><path d="M 88 972 Q 118 956 148 972" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/><path d="M 88 984 Q 118 968 148 984" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/>
 <circle cx="178" cy="986" r="34" fill="#D9A404"/><path d="M 148 972 Q 178 956 208 972" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/><path d="M 148 984 Q 178 968 208 984" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/><path d="M 148 996 Q 178 980 208 996" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/><path d="M 148 1008 Q 178 992 208 1008" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/>
 <circle cx="866" cy="970" r="34" fill="#1F4D3A"/><path d="M 836 956 Q 866 940 896 956" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/><path d="M 836 968 Q 866 952 896 968" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/><path d="M 836 980 Q 866 964 896 980" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/><path d="M 836 992 Q 866 976 896 992" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="3"/>
 <line x1="822" y1="884" x2="920" y2="1014" stroke="#8A6D3B" stroke-width="6" stroke-linecap="round"/>
 <line x1="854" y1="872" x2="938" y2="996" stroke="#8A6D3B" stroke-width="6" stroke-linecap="round"/>
-<text x="500" y="1028" font-size="20" text-anchor="middle" fill="#5B2A2A" font-family="Georgia,serif">owls 194 · snowflakes 97 · moth holes 1 · patches 0</text>
-<text x="500" y="1056" font-size="20" text-anchor="middle" fill="#5B2A2A" font-family="Georgia,serif">buttons 45 · stars 60 · robot chores not knitted 280</text>
+<text x="500" y="1168" font-size="20" text-anchor="middle" fill="#F5EBD7" font-family="Georgia,serif">owls 194 · snowflakes 97 · moth holes 1 · patches 0</text>
+<text x="500" y="1196" font-size="20" text-anchor="middle" fill="#F5EBD7" font-family="Georgia,serif">buttons 45 · stars 60 · robot chores not knitted 280</text>
+<text x="120" y="1052" font-size="19" fill="#F5EBD7" font-family="Georgia,serif">owl: commit 00-05</text>
+<text x="560" y="1052" font-size="19" fill="#F5EBD7" font-family="Georgia,serif">snowflake: bug fixed</text>
+<text x="120" y="1086" font-size="19" fill="#F5EBD7" font-family="Georgia,serif">moth hole: abandoned PR</text>
+<text x="560" y="1086" font-size="19" fill="#F5EBD7" font-family="Georgia,serif">patch: PR finally finished</text>
+<text x="120" y="1120" font-size="19" fill="#F5EBD7" font-family="Georgia,serif">button: new repo</text>
+<text x="560" y="1120" font-size="19" fill="#F5EBD7" font-family="Georgia,serif">star: PR merged</text>
 </svg>
