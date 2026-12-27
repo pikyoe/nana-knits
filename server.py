@@ -12,7 +12,7 @@ Serves on $PORT (default 8080, the Sprite URL port):
 Waking/knitting new rows is wake.py, run on a schedule or by hand — the
 server itself never polls GitHub, so the Sprite can sleep when idle.
 """
-import html, json, os, re, sys
+import html, json, os, re, sys, threading, time
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -23,6 +23,22 @@ from fetch import fetch_year, pick_transport, USERNAME_RE, RateLimited  # noqa: 
 
 DATA = nana.DATA
 OWNER = os.environ.get("NANA_OWNER", "pikyoe")
+_GIFT_LOCK = threading.Lock()
+_GIFT_HITS = {}          # ip -> [timestamps], 3 gift knits/hour/IP
+_GIFT_DAY = {"date": "", "count": 0}   # max 20 fresh gift knits/day total
+def _gift_allowed(ip):
+    now = time.time()
+    with _GIFT_LOCK:
+        hits = [t for t in _GIFT_HITS.get(ip, []) if now - t < 3600]
+        if len(hits) >= 3:
+            return False
+        today = date.today().isoformat()
+        if _GIFT_DAY["date"] != today:
+            _GIFT_DAY.update(date=today, count=0)
+        if _GIFT_DAY["count"] >= 20:
+            return False
+        hits.append(now); _GIFT_HITS[ip] = hits; _GIFT_DAY["count"] += 1
+        return True
 
 
 def _read(path, fallback=""):
@@ -44,11 +60,13 @@ def gift_sweater(username):
         return _read(os.path.join(gdir, "sweater.svg")), \
             json.loads(_read(os.path.join(gdir, "nana.json"), "{}"))
     transport = pick_transport("auto")
-    events, _report = fetch_year(transport, username, tz_offset=0)
+    events, report = fetch_year(transport, username, tz_offset=0)
     state = nana.wake(username, events, data=gdir)
-    os.makedirs(gdir, exist_ok=True)
-    with open(stamp, "w") as f:
-        f.write(date.today().isoformat())
+    if report.get("complete"):
+        os.makedirs(gdir, exist_ok=True)
+        with open(stamp, "w") as f:
+            f.write(date.today().isoformat())
+    # incomplete (rate-limited) knits are shown but never cached for the day
     return _read(os.path.join(gdir, "sweater.svg")), state
 
 
@@ -108,11 +126,23 @@ class Handler(BaseHTTPRequestHandler):
                        "application/json")
         elif url.path == "/gift":
             user = (parse_qs(url.query).get("user") or [""])[0].strip()
+            if not _gift_allowed(self.client_address[0]):
+                self._send("<p>Nana is resting. Try again later, dear.</p>",
+                           code=429)
+                return
             try:
                 svg, state = gift_sweater(user)
-            except (ValueError, RateLimited) as e:
-                self._send(f"<p>Nana cannot knit that right now: "
+            except ValueError as e:
+                self._send(f"<p>Nana cannot knit that: "
                            f"{html.escape(str(e))}</p>", code=400)
+                return
+            except RateLimited:
+                self._send("<p>GitHub told Nana to slow down. "
+                           "Try again in a few minutes.</p>", code=503)
+                return
+            except Exception:
+                self._send("<p>Nana dropped a stitch fetching that year. "
+                           "Check the username and try again.</p>", code=502)
                 return
             said = html.escape(state.get("nana_said", ""))
             self._send(f"""<!doctype html><meta charset="utf-8">
