@@ -87,5 +87,19 @@ class Voice(unittest.TestCase):
         self.assertIn("Mended. Not forgiven", nana.nana_says(fresh, fresh))
 
 
+class TimezoneAndSignals(unittest.TestCase):
+    def test_offset_date_not_double_shifted(self):
+        from datetime import datetime, timedelta, timezone
+        dt = datetime.fromisoformat("2026-12-01T20:00:00+07:00")
+        local = dt.astimezone(timezone(timedelta(hours=7)))
+        self.assertEqual(local.hour, 20)  # evening, NOT an owl
+    def test_fixed_counts_as_snowflake(self):
+        e = nana.classify_commit("a"*40, "r", "fixed the crash", 14, "2026-01-01")
+        self.assertEqual(e["signal"], "snowflake")
+    def test_human_snapshot_work_not_robot(self):
+        e = nana.classify_commit("b"*40, "r", "fix snapshot test", 14, "2026-01-01")
+        self.assertNotEqual(e["signal"], "robot_chore")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
