@@ -15,10 +15,10 @@ DATA = os.environ.get("NANA_DATA", os.path.join(os.path.dirname(__file__), "nana
 PALETTE = ["#D9A404", "#C2188B", "#0E7C7B", "#D95D26", "#5B2A86", "#7A9B2E", "#F2A7C3", "#6B4226"]
 PALE = "#E8E0D0"
 ROBOT_RE = re.compile(
-    r"(^\s*snapshot\b|\bsnapshot\b|auto[- ]?(update|refresh|commit|snapshot)"
+    r"(^\s*(snapshot|auto[- ]?(update|refresh|commit|snapshot))\b"
     r"|chore\(data\)|\bdata (refresh|snapshot|update)\b|\brefresh (data|snapshot)\b"
     r"|\[bot\]|dependabot|renovate)", re.I)
-FIX_RE = re.compile(r"\b(fix|bugfix|hotfix|patch)\b", re.I)
+FIX_RE = re.compile(r"\b(fix|fixes|fixed|bugfix|hotfix|patch)\b", re.I)
 
 # ---------- ledger (append-only memory, idempotent) ----------
 def ledger_path(data=None): return os.path.join(data or DATA, "ledger.jsonl")
