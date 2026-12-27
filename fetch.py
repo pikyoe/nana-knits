@@ -16,8 +16,9 @@ Rate-limit manners: search calls are spaced, pagination dedupes by SHA
 whatever was collected — never hammered, never retried in a loop.
 
 Honest-signal notes:
-  - Search API author dates are normalized to UTC (no per-commit offset),
-    so local hour = UTC + --tz-offset (default +7, WIB, for pikyoe).
+  - Search API author dates carry their original offset (e.g. +07:00),
+    so local time = astimezone(--tz-offset, default +7 WIB). Never add
+    the offset to an already-offset timestamp.
   - Automated snapshot/data commits classify as robot_chore and are not
     knitted as stitches/owls, however nocturnal the robot is.
   - PR backfill: open + untouched >14d = moth hole; merged after a >14d
@@ -186,7 +187,7 @@ def _search_commits_range(transport, username, start, end, spacing, log,
     repos are one commit, not a shortfall."""
     from datetime import timedelta as _td
     q = urllib.parse.quote(
-        f"author:{username} author-date:{start}..{end}")
+        f"author:{username} is:public author-date:{start}..{end}")
     probe = transport.get(f"/search/commits?q={q}&per_page=1")
     total = probe.get("total_count", 0)
     if total > 100 and start < end:
@@ -206,7 +207,7 @@ def _search_commits_range(transport, username, start, end, spacing, log,
     time.sleep(spacing)
     items, total, _inc, raw = _search(
         transport, "commits",
-        f"author:{username} author-date:{start}..{end}", spacing)
+        f"author:{username} is:public author-date:{start}..{end}", spacing)
     fresh = [c for c in items if c["sha"] not in seen]
     seen.update(c["sha"] for c in fresh)
     acc.extend(fresh)
@@ -234,11 +235,12 @@ def _search_commits_by_month(transport, username, year, spacing, log):
             time.sleep(spacing)
     return commits, total, complete
 
-def fetch_year(transport, username, year=2026, tz_offset=7, today=None,
+def fetch_year(transport, username, year=None, tz_offset=7, today=None,
                spacing=SEARCH_SPACING_S, log=lambda m: print(m, file=sys.stderr)):
     if not USERNAME_RE.match(username):
         raise ValueError(f"invalid GitHub username: {username!r}")
     today = today or datetime.now(timezone.utc).date()
+    year = year or today.year
     events, report = [], {"username": username, "year": year,
                           "transport": transport.name, "complete": True}
 
@@ -254,7 +256,7 @@ def fetch_year(transport, username, year=2026, tz_offset=7, today=None,
     for c in commits:
         author = c["commit"]["author"]
         dt = datetime.fromisoformat(author["date"].replace("Z", "+00:00"))
-        local = dt + timedelta(hours=tz_offset)
+        local = dt.astimezone(timezone(timedelta(hours=tz_offset)))
         events.append(classify_commit(
             c["sha"], c["repository"]["full_name"],
             c["commit"]["message"].splitlines()[0] if c["commit"]["message"] else "",
@@ -281,7 +283,7 @@ def fetch_year(transport, username, year=2026, tz_offset=7, today=None,
         time.sleep(spacing)
         prs, pr_total, _, _ = _search(
             transport, "issues",
-            f"author:{username} type:pr created:{year}-01-01..{year}-12-31",
+            f"author:{username} is:public type:pr created:{year}-01-01..{year}-12-31",
             spacing)
         report["prs_total"] = pr_total
         report["prs_fetched"] = len(prs)
@@ -296,7 +298,7 @@ def fetch_year(transport, username, year=2026, tz_offset=7, today=None,
         time.sleep(spacing)
         issues, iss_total, _, _ = _search(
             transport, "issues",
-            f"author:{username} type:issue created:{year}-01-01..{year}-12-31",
+            f"author:{username} is:public type:issue created:{year}-01-01..{year}-12-31",
             spacing)
         report["issues_total"] = iss_total
         for iss in issues:
@@ -370,7 +372,7 @@ def contributions_crosscheck(transport, username, year=2026):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("username", nargs="?", default="pikyoe")
-    ap.add_argument("--year", type=int, default=2026)
+    ap.add_argument("--year", type=int, default=datetime.now(timezone.utc).year)
     ap.add_argument("--tz-offset", type=float, default=7,
                     help="local hour = UTC + offset (default +7 WIB)")
     ap.add_argument("--transport", default="auto",
